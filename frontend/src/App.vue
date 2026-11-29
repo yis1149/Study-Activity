@@ -205,7 +205,7 @@
                     {{ currentUser?.IS_CHILD === 'Y' ? '자녀 회원' : '학부모 회원' }}
                   </div>
                 </div>
-              </div>
+              </div> 
               <v-btn
                 size="x-small"
                 variant="tonal"

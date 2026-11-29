@@ -11,14 +11,22 @@
       <v-navigation-drawer
         v-model="drawer"
         :width="260"
-        permanent
         color="grey-darken-4"
         class="sidebar"
       >
         <!-- 사이드바 헤더 -->
-        <div class="sidebar-header" @click="goHome" style="cursor: pointer;">
-          <v-icon color="indigo-lighten-2" class="mr-2">mdi-book-open-page-variant</v-icon>
-          <span class="sidebar-title">Study Activity</span>
+        <div class="sidebar-header d-flex align-center justify-space-between">
+          <div class="d-flex align-center text-truncate" @click="goHome" style="cursor: pointer;">
+            <v-icon color="indigo-lighten-2" class="mr-2 flex-shrink-0">mdi-book-open-page-variant</v-icon>
+            <span class="sidebar-title text-truncate">Study Activity</span>
+          </div>
+          <!-- <button
+            class="sidebar-inner-toggle"
+            title="좌측 메뉴 최소화 (<<)"
+            @click.stop="toggleSidebar"
+          >
+            &lt;&lt;
+          </button> -->
         </div>
 
         <v-divider color="grey-darken-2" />
@@ -216,17 +224,29 @@
 
       <!-- 메인 영역 -->
       <v-main class="main-area">
+        <!-- 상단 헤더 바 (좌측 메뉴 최소화/복귀 토글) -->
+        <div class="top-header-bar">
+          <button
+            class="sidebar-toggle-btn"
+            :title="isMinimized ? '좌측 메뉴 펼치기 (>>)' : '좌측 메뉴 최소화 (<<)'"
+            @click="toggleSidebar"
+          >
+            {{ isMinimized ? '>>' : '<<' }}
+          </button>
+          <div class="top-header-content"></div>
+        </div>
+
         <!-- 상단 탭바 -->
         <div class="tab-bar">
           <div class="tab-scroll-wrap">
             <!-- 홈 탭 -->
             <div
-              class="tab-item"
+              class="tab-item tab-home-btn"
               :class="{ active: activeTabPath === '/' }"
+              title="홈 화면"
               @click="goHome"
-            >
-              <v-icon size="small" class="mr-1">mdi-home</v-icon>
-              <span class="tab-title">홈</span>
+            >Home
+              <!-- <v-icon size="16">mdi-home</v-icon> -->
             </div>
 
             <!-- 열려 있는 각 탭들 -->
@@ -282,7 +302,14 @@ import { getAuthUser, clearAuthUser, UserProfile } from './utils/auth'
 const router = useRouter()
 const route = useRoute()
 
+// 좌측 메뉴 최소화 상태 및 토글 함수
+const isMinimized = ref(false)
 const drawer = ref(true)
+
+const toggleSidebar = () => {
+  isMinimized.value = !isMinimized.value
+  drawer.value = !isMinimized.value
+}
 const currentUser = ref<UserProfile | null>(null)
 
 // 로그인 페이지 여부 확인
@@ -485,6 +512,71 @@ const handleLogout = () => {
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
+}
+
+/* ── 상단 헤더 바 (메뉴 최소화 토글 영역) ── */
+.top-header-bar {
+  height: 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sidebar-toggle-btn {
+  height: 100%;
+  width: 32px;
+  background: #1a1a2e;
+  color: #cfd8dc;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.sidebar-toggle-btn:hover {
+  background: #272740;
+  color: #ffffff;
+}
+
+.sidebar-inner-toggle {
+  background: transparent;
+  color: #9e9e9e;
+  border: none;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.sidebar-inner-toggle:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tab-home-btn {
+  padding: 6px 10px;
+  background: #37474f;
+  color: #ffffff;
+  border-color: #37474f;
+}
+
+.tab-home-btn.active {
+  background: #263238;
+  color: #ffffff;
+  border-color: #263238;
 }
 
 /* ── 탭바 ── */

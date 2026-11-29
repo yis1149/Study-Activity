@@ -1,0 +1,6 @@
+{
+    "env": {
+        "ANTHROPIC_BASE_URL": "http://127.0.0.1:13305/api/v1"
+    },
+    "model": "Qwen2.5-Coder-7B-Instruct-Hybrid"
+}

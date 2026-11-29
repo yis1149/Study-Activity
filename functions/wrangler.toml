@@ -1,0 +1,9 @@
+name = "study-activity-api"
+compatibility_date = "2024-08-01"
+pages_build_output_dir = "../functions/dist"
+
+# D1 데이터베이스 바인딩 (Cloudflare Dashboard 에서 만든 D1 DB ID 로 교체)
+[[d1_databases]]
+binding = "DB"
+database_name = "std_act"
+database_id = "ea3e1580-1f47-4875-8b3b-97c05056f0ae" 

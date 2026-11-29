@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <!-- Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart plugin  -->
+    <!-- DataLabels  -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+    <script src="../js/global.js"></script>
+</head>
+
+<body>
+    <div class="wrap">
+        <aside class="aside">
+            <!-- 버튼 -->
+            <div class="btn-wrap__both">
+                <!-- <button type="button" class="btn-nonfinite">비정형</button>
+          <button type="button" class="btn-search">BI 검색</button> -->
+            </div>
+        </aside>
+        <div class="container">
+            <header class="header">
+                <div class="toggle-tab mis">
+                    <!-- <input type="radio" id="MIS" name="info" checked />
+          <label for="MIS" class="mis">MIS</label>
+          <input type="radio" id="BI" name="info" />
+          <label for="BI" class="bi">BI</label>
+          <span class="highlight"></span> -->
+                </div>
+            </header>
+            <div class="tab-wrap"></div>
+            <div class="content-wrap">
+                <div class="content-header">
+                    <div class="content-header__title">한글책-읽은책 목록</div>
+                    <ul class="breadcrumbs">
+                        <li><a href="" class="breadcrumbs__home"></a></li>
+                        <li><a href="">학습기록</a></li>
+                        <li><a href="">한글책</a></li>
+                        <li><a href="">읽은책 목록</a></li>
+                    </ul>
+                </div>
+                <!-- content 영역 -->
+                <div class="content-mis">
+                    <div class="content__top">
+                        <div class="top-wrap">
+                            <div class="selectbox-group three">
+                                <div class="selectbox-wrap">
+                                    <b class="selectbox__title required">기준년월</b>
+                                    <div class="select-type1 selectbox">
+                                        <button type="button" class="selectbox__btn">2025년 4월</button>
+                                        <ul class="selectbox__list">
+                                            <li><button type="button">2025년 4월</button></li>
+                                            <li><button type="button">2025년 5월</button></li>
+                                            <li><button type="button">2025년 6월</button></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="selectbox-wrap">
+                                    <b class="selectbox__title required">채널</b>
+                                    <div class="select-type1 selectbox">
+                                        <button type="button" class="selectbox__btn">전체</button>
+                                        <ul class="selectbox__list">
+                                            <li><button type="button">전체</button></li>
+                                            <li><button type="button">선택1</button></li>
+                                            <li><button type="button">선택2</button></li>
+                                            <li><button type="button">선택3</button></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="selectbox-wrap">
+                                    <b class="selectbox__title required">유통사</b>
+                                    <div class="select-type1 selectbox">
+                                        <button type="button" class="selectbox__btn">전체</button>
+                                        <ul class="selectbox__list">
+                                            <li><button type="button">전체</button></li>
+                                            <li><button type="button">선택1</button></li>
+                                            <li><button type="button">선택2</button></li>
+                                            <li><button type="button">선택3</button></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="scroll-wrap">
+                        <div class="box-type2 mt8">
+                            <div class="box-type2__header">
+                                <b class="text-icon icon23">읽은책 목록</b>
+                            </div>
+                            <div class="box-type2__content">
+                                <div class="list-type1 four">
+                                    <div class="data-wrap">
+                                        <div class="label">읽은책 권수</div>
+                                        <div class="data">
+                                            <div class="data__left">
+                                                <div>6</div>
+                                                <div class="data-text">권</div>
+                                            </div>
+                                            <!-- <div class="badge sm up red"><span>14.6%</span></div> -->
+                                        </div>
+                                    </div>
+                                    <div class="data-wrap">
+                                        <div class="label">읽은책 시간</div>
+                                        <div class="data">
+                                            <div class="data__left">
+                                                <div>600</div>
+                                                <div class="data-text">분</div>
+                                            </div>
+                                            <!-- <div class="badge sm up red"><span>14.6%</span></div> -->
+                                        </div>
+                                    </div>
+                                    <div class="data-wrap">
+                                        <div class="label">일 평균 시간</div>
+                                        <div class="data">
+                                            <div class="data__left">
+                                                <div>86</div>
+                                                <div class="data-text">분</div>
+                                            </div>
+                                            <!-- <div class="badge sm up red"><span>14.6%</span></div> -->
+                                        </div>
+                                    </div>
+                                    <div class="data-wrap">
+                                        <div class="label">평점</div>
+                                        <div class="data">
+                                            <div class="data__left">
+                                                <div>4.3</div>
+                                                <div class="data-text">점</div>
+                                            </div>
+                                            <!-- <div class="badge sm up red"><span>14.6%</span></div> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="height: 592px">grid area</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
